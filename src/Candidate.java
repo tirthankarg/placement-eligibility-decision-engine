@@ -4,6 +4,7 @@ public class Candidate {
     private int backlogs;
     private int graduationYear;
 
+    // create constructor and store value
     public Candidate(String name,double percentage,int backlogs,int graduationYear){
         this.name =name;
         this.percentage=percentage;
@@ -11,6 +12,7 @@ public class Candidate {
         this.graduationYear=graduationYear;
     }
 
+    // getter methods for get values.
     public String getName(){
         return name;
     }

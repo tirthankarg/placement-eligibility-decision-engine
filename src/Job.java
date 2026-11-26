@@ -5,6 +5,7 @@ public class Job {
     private int maximumBacklogs;
     private int requiredGraduationYear;
 
+    // create constructor and store value
     public Job(
             String company,
             String role,
@@ -19,6 +20,7 @@ public class Job {
         this.requiredGraduationYear = requiredGraduationYear;
     }
 
+    // getter methods for get values.
     public String getCompany() {
         return company;
     }
