@@ -42,10 +42,12 @@ public class Main {
             double reqPercentage = scanner.nextDouble();
             int maxBacklogs = scanner.nextInt();
             int reqGraduationYear = scanner.nextInt();
-
+            
+            // take number of skill and crate array for requiredSkill.
             int reqSkillCount = scanner.nextInt();
             String[] requiredSkill = new String[reqSkillCount];
-
+            
+            // store requiredSkills to requiredSkill array
             for (int j = 0; j < reqSkillCount; j++) {
                 requiredSkill[i] = scanner.next();
             }
@@ -62,33 +64,42 @@ public class Main {
 
         }
 
+        System.out.println("select the job");
+        // take input from user to check eligible or not
+        int selectedJob = scanner.nextInt();
+        
         System.out.println("================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
         System.out.println("================================");
-
         System.out.println();
+        // print candidate name.
         System.out.println("Candidate : " + candidate.getName());
-        System.out.println("Company   : " + job.getCompany());
-        System.out.println("Role      : " + job.getRole());
+        System.out.println();
+        
+        // lop to print all job available
+        System.out.println("Available Jobs");
+        int i = 1;
+        for (Job job : jobs) {
+            // print job details 
+            System.out.println(i + ". " + job.getCompany() + " - " + job.getRole());
+            i++;
+        }
         System.out.println();
 
         // create obj of EligibilityChecker.
         EligibilityChecker checker = new EligibilityChecker();
-
+        
         // call check method by passing candidate ,job ref and storing in value.
-        boolean eligible = checker.check(candidate, job);
-
+        // store output for given candidate and job where eligible or not
+        boolean eligible = checker.check(candidate, jobs[selectedJob - 1]);
         System.out.println();
-
         // check eligibility and print.
         if (eligible) {
             System.out.println("Final Result : ELIGIBLE");
         } else {
             System.out.println("Final Result : NOT ELIGIBLE");
         }
-
         System.out.println("================================");
-
         scanner.close();
     }
 }
