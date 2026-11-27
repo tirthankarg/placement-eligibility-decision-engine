@@ -2,7 +2,7 @@
 public class EligibilityChecker {
 
     // create arr of eligibility type and store percentage , backlog ,graduation year object reference
-    EligibilityRule rule[] = {new PercentageRule(), new BacklogRule(), new GraduationYearRule()};
+    EligibilityRule rule[] = {new PercentageRule(), new BacklogRule(), new GraduationYearRule(),new SkillRule()};
 
     // create method for check eligibility for  percentage , backlog ,graduation year
     public boolean check(Candidate candidate, Job job) {
